@@ -1,29 +1,38 @@
-from usuarios import cadastrar_usuario, listar_usuarios, remover_usuario
+from usuarios import (
+    carregar_usuarios,
+    cadastrar_usuario,
+    listar_usuarios,
+    remover_usuario
+)
+
 
 def menu():
-    print("\n=== MENU ===")
-    print("1 - Cadastrar usuário")
+    print("\n1 - Cadastrar usuário")
     print("2 - Listar usuários")
     print("3 - Remover usuário")
     print("0 - Sair")
 
 
-while True:
-    menu()
-    opcao = input("Escolha uma opção: ")
+def main():
+    usuarios = carregar_usuarios()
 
-    if opcao == "1":
-        cadastrar_usuario()
+    while True:
+        menu()
+        opcao = input("Escolha uma opção: ")
 
-    elif opcao == "2":
-        listar_usuarios()
+        if opcao == "1":
+            cadastrar_usuario(usuarios)
+        elif opcao == "2":
+            listar_usuarios(usuarios)
+        elif opcao == "3":
+            remover_usuario(usuarios)
+        elif opcao == "0":
+            print("Saindo...")
+            break
+        else:
+            print("Opção inválida.")
 
-    elif opcao == "3":
-        remover_usuario()
 
-    elif opcao == "0":
-        print("Saindo do sistema...")
-        break
+if __name__ == "__main__":
+    main()
 
-    else:
-        print("Opção inválida.")
